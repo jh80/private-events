@@ -1,5 +1,7 @@
 # README
 
+This is a project from The Odin Project. It allows users to create and attend multiple events.
+
 This README would normally document whatever steps are necessary to get the
 application up and running.
 
