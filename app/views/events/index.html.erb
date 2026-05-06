@@ -1,0 +1,12 @@
+<h1>All Events</h1>
+<% if @events.empty? %>
+    <p>No events at this time, check back later.</p>
+<% else %>
+    <% @events.each do |event|%>
+        <div class="event_display">
+            <h3>Event ID: <%= event.id %> </h3>
+            <p>Date: <%= event.date%></p>
+            <p>Date: <%= event.location%></p>  
+        </div>
+    <% end %>
+<% end %>
