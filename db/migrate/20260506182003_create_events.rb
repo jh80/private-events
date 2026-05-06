@@ -4,6 +4,8 @@ class CreateEvents < ActiveRecord::Migration[8.1]
       t.date :date
       t.string :location
 
+      t.belongs_to :host
+
       t.timestamps
     end
   end
