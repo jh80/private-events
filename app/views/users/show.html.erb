@@ -1,0 +1,13 @@
+<h1> <%= @user.name %> </h1>
+<h2> Here are all of the events <%= @user.name %> created </h2>
+<% if @user.events.empty? %>
+    <p> <%= @user.name %> has not created any events at this time. </p>
+<% else %>
+    <% @user.events.each do |event| %>
+        <div class="event_display">
+            <h3><%= event.name %></h3>
+            <p>Date: <%= event.date %></p>
+            <p>Location: <%= event.location %></p>
+        </div>
+    <% end %>
+<% end %>
