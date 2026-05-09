@@ -1,0 +1,12 @@
+<% if user_signed_in? %>
+    <% button_to "Log Out", destroy_user_session_path, method: :delete %>
+<% else %>
+    <% link_to "Sign In", new_user_session_path %>
+    <% link_to "Sign Up", new_user_registration_path %>
+<% end %>
+<h1><%= @event.name %></h1>
+<p>Date: <%= @event.date ? @event.date.strftime("%m/%d/%Y") : "TBD" %>
+</p>
+<p>Location: <%= @event.location %></p>
+<p>Creator: <%= @event.creator.name %> </p>
+<p class="event_id">Event ID: <%= @event.id %></p>
