@@ -16,7 +16,7 @@
 <% else %>
     <% @events.each do |event|%>
         <div class="event_display">
-            <h3>Event ID: <%= event.id %> </h3>
+            <h3> <%= link_to event.name, event_path(event.id) %> </h3>
             <p>Date: <%= event.date%></p>
             <p>Date: <%= event.location%></p>  
         </div>
