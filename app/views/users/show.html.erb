@@ -16,6 +16,18 @@
             <% end %>
         <% end %>
     </div>
+    <div class="attended_events_display">
+        <h2>Here are all the events <%= @user.name %> will attend </h2>
+        <% if @user.attended_events.empty? %>
+            <p><%= @user.name %> has not events they are attending.</p>
+        <% else %>
+            <% @user.attended_events.each do |attended_event| %>
+                <h3><%=attended_event.name%></h3>
+                <p>Date: <%= attended_event.date %></p>
+                <p>Location: <%= attended_event.location %> </p>
+            <% end %>
+        <% end %>
+    </div>
 <% else %>
     <div>
         <%= link_to "Sign Up", new_user_registration_path%>        
