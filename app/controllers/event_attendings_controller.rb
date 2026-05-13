@@ -1,12 +1,18 @@
 class EventAttendingsController < ApplicationController
   def new
     @event_attending = EventAttending.new
+    @event = Event.find(params[:attended_event_id])
+    if @event.nil?
+      flash[:alert] = "You need an event to attend, pick an event"
+      redirect_to events_path
+    end
   end
 
   def create
-    @event_attending = current_user.attended_events.build(event_attending_params)
+    @event_attending = current_user.event_attendings.build(event_attending_params)
 
     if @event_attending.save
+      flash[:notice] = "You are going to #{Event.find(@event_attending.attended_event_id).name}"
       redirect_to events_path
     else
       render :new, status: :unprocessable_entity

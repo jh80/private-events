@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users
   root to: "events#index"
-  resources :event_attendings, except: [ :index, :show, :edit, :update, :destroy ]
+  resources :event_attendings, except: [ :show, :edit, :update, :destroy ]
   resources :events, except: [ :edit, :update, :destroy ]
   get "/users/:id", to: "users#show"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
