@@ -24,16 +24,24 @@
             <% past_events = @user.attended_events.where("date < ?", Date.current) %>
             <% future_events = @user.attended_events.where("date >= ?", Date.current) %>
             <h3>Past Events</h3>
-            <% past_events.each do |attended_event| %>
-                <h3><%=attended_event.name%></h3>
-                <p>Date: <%= attended_event.date %></p>
-                <p>Location: <%= attended_event.location %> </p>
+            <% if past_events.empty? %>
+                <p>no past events</p>
+            <% else %>
+                <% past_events.each do |attended_event| %>
+                    <h3><%=attended_event.name%></h3>
+                    <p>Date: <%= attended_event.date %></p>
+                    <p>Location: <%= attended_event.location %> </p>
+                <% end %>
             <% end %>
             <h3>Future Events</h3>
-            <% future_events.each do |attended_event| %>
-                <h3><%=attended_event.name%></h3>
-                <p>Date: <%= attended_event.date %></p>
-                <p>Location: <%= attended_event.location %> </p>
+            <% if future_events.empty? %>
+                <p>no future events</p>
+            <% else %>
+                <% future_events.each do |attended_event| %>
+                    <h3><%=attended_event.name%></h3>
+                    <p>Date: <%= attended_event.date %></p>
+                    <p>Location: <%= attended_event.location %> </p>
+                <% end %>
             <% end %>
         <% end %>
     </div>
