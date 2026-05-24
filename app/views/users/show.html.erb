@@ -21,26 +21,19 @@
         <% if @user.attended_events.empty? %>
             <p><%= @user.name %> has no events that they have or will attend.</p>
         <% else %>
-            <% past_events = @user.attended_events.where("date < ?", Date.current) %>
-            <% future_events = @user.attended_events.where("date >= ?", Date.current) %>
-            <h3>Past Events</h3>
-            <% if past_events.empty? %>
-                <p>no past events</p>
-            <% else %>
-                <% past_events.each do |attended_event| %>
-                    <h3><%=attended_event.name%></h3>
-                    <p>Date: <%= attended_event.date %></p>
-                    <p>Location: <%= attended_event.location %> </p>
-                <% end %>
-            <% end %>
-            <h3>Future Events</h3>
-            <% if future_events.empty? %>
-                <p>no future events</p>
-            <% else %>
-                <% future_events.each do |attended_event| %>
-                    <h3><%=attended_event.name%></h3>
-                    <p>Date: <%= attended_event.date %></p>
-                    <p>Location: <%= attended_event.location %> </p>
+            <% past_events = { type: "past", events: @user.attended_events.where("date < ?", Date.current) } %>
+            <% future_events = { type: "future", events: @user.attended_events.where("date >= ?", Date.current) } %>
+            <% pf_event_lists = [ past_events, future_events ]%>
+            <% pf_event_lists.each do |list| %>
+                <h3><%= list[:type].capitalize %> Events</h3>
+                <% if list[:events].empty? %>
+                    <p>no <%= list[:type] %> events</p>
+                <% else %>
+                    <% list[:events].each do |attended_event| %>
+                        <h3><%=attended_event.name%></h3>
+                        <p>Date: <%= attended_event.date %></p>
+                        <p>Location: <%= attended_event.location %> </p>
+                    <% end %>
                 <% end %>
             <% end %>
         <% end %>
