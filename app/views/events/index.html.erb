@@ -14,9 +14,24 @@
 <% if @events.empty? %>
     <p>No events at this time, check back later.</p>
 <% else %>
-    <% @events.each do |event|%>
-        <div class="event_display">
-            <h3> <%= link_to event.name, event_path(event.id) %> </h3>
-        </div>
+    <h2>Future Events</h2>
+    <% if @events_future.empty? %>
+        <p>no future events</p>
+    <% else %>
+        <% @events_future.each do |event|%>
+            <div class="event_display">
+                <h3> <%= link_to event.name, event_path(event.id) %> </h3>
+            </div>
+        <% end %>
+    <% end %>
+    <h2>Past Events</h2>
+    <% if @events_past.empty?%>
+        <p>no past events</p>
+    <% else %>
+        <% @events_past.each do |event|%>
+            <div class="event_display">
+                <h3> <%= link_to event.name, event_path(event.id) %> </h3>
+            </div>
+        <% end %>
     <% end %>
 <% end %>
