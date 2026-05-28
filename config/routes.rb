@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   root to: "events#index"
   resources :event_attendings, except: [ :show, :edit, :update, :destroy ]
   resources :events, except: [ :edit, :update, :destroy ]
-  get "/users/:id", to: "users#show"
+  get "/users/:id", to: "users#show", as: "user_show"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
