@@ -1,5 +1,9 @@
 class EventsController < ApplicationController
   before_action :authenticate_user!, only: [ :new, :create ]
+  before_action only: [ :show ] do
+    authorize_user(params[:id], "You are not authorized to view this event")
+  end
+
   def index
     @events = Event.all
     @events_past = Event.past
