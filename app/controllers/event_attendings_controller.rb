@@ -1,4 +1,7 @@
 class EventAttendingsController < ApplicationController
+  before_action only: [ :new ] do
+    authorize_user(params[:attended_event_id], "You are not authorized to attend this event")
+  end
   def new
     @event_attending = EventAttending.new
     @event = Event.find(params[:attended_event_id])

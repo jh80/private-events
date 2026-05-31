@@ -4,4 +4,14 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  private
+    def authorize_user(event_id, message)
+      event = Event.find(event_id)
+      if current_user.id == event.creator_id
+      else
+        flash[:alert] = message
+        redirect_back(fallback_location: root_path)
+      end
+    end
 end
