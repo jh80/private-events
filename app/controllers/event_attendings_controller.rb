@@ -1,4 +1,5 @@
 class EventAttendingsController < ApplicationController
+  before_action :authenticate_user!, only: [ :new, :create ]
   before_action only: [ :new ] do
     authorize_user(params[:attended_event_id], "You are not authorized to attend this event")
   end
