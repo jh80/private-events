@@ -3,6 +3,7 @@ class EventsController < ApplicationController
   before_action only: [ :show ] do
     authorize_user(params[:id], "You are not authorized to view this event")
   end
+  before_action :set_event, only: [ :show ]
 
   def index
     @events = Event.all
@@ -26,10 +27,13 @@ class EventsController < ApplicationController
   end
 
   def show
-    @event = Event.find(params[:id])
   end
 
   private
+
+  def set_event
+    @event = Event.find(params[:id])
+  end
 
   def event_params
     params.expect(event: [ :date, :location, :name ])
