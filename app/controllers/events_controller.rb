@@ -3,7 +3,7 @@ class EventsController < ApplicationController
   before_action only: [ :show ] do
     authorize_user(params[:id], "You are not authorized to view this event")
   end
-  before_action :set_event, only: [ :show ]
+  before_action :set_event, only: [ :show, :destroy ]
 
   def index
     @events = Event.all
@@ -27,6 +27,11 @@ class EventsController < ApplicationController
   end
 
   def show
+  end
+
+  def destroy
+    @event.destroy
+    redirect_to events_path
   end
 
   private
