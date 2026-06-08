@@ -6,7 +6,7 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   private
-    def authorize_user(event_id, message)
+    def authorize_creator(event_id, message)
       event = Event.find(event_id)
       if current_user.id == event.creator_id
       else
