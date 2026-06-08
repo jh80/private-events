@@ -8,6 +8,7 @@ class EventsController < ApplicationController
     @events = Event.all
     @events_past = Event.past
     @events_future = Event.future
+    @events_no_date = Event.no_date
   end
 
   def new

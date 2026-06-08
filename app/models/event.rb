@@ -6,4 +6,5 @@ class Event < ApplicationRecord
 
   scope :past, -> { where("date < ?", Date.current) }
   scope :future, -> { where("date >= ?", Date.current) }
+  scope :no_date, -> { where(date: nil) }
 end

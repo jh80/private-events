@@ -27,4 +27,12 @@
             </div>
         <% end %>
     <% end %>
+    <% unless @events_no_date.empty? %>
+        <h2> Date TBD </h2> 
+        <% @events_no_date.each do |event| %>
+            <div class="event_display">
+                <h3> <%= link_to event.name, event_path(event.id) %> </h3>
+            </div>
+        <% end %>
+    <% end %>
 <% end %>
