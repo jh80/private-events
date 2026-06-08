@@ -1,6 +1,12 @@
 <%= render "shared/nav" %>
 <h1>Create an Event</h1>
-
+<% if @event.errors.any? %>
+        <ul class="error_list">
+            <% @event.errors.each do |error| %>
+                <li><%= error.full_message %></li>
+            <% end %>
+        </ul>
+<% end%>
 <%= form_with model: @event do |form| %>
     <div class="form_input">
         <%= form.label :name,
