@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  event_invited_to: one
+  invitee: one
+
+two:
+  event_invited_to: two
+  invitee: two
