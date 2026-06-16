@@ -19,6 +19,7 @@ class EventAttendingsController < ApplicationController
       flash[:notice] = "You are going to #{Event.find(@event_attending.attended_event_id).name}"
       redirect_to events_path
     else
+      flash[:alert] = "Attendance not saved."
       render :new, status: :unprocessable_entity
     end
   end
