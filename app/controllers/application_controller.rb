@@ -7,6 +7,10 @@ class ApplicationController < ActionController::Base
 
   private
     def authorize_creator(event_id, message)
+      if event_id.nil?
+        flash[:alert] = "Event could not be identified"
+        redirect_to(root_path) and return
+      end
       event = Event.find(event_id)
       if current_user.id == event.creator_id
       else
