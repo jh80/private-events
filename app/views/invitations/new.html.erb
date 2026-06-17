@@ -1,2 +1,22 @@
-<h1>Invitations#new</h1>
-<p>Find me in app/views/invitations/new.html.erb</p>
+<%= render "shared/nav" %>
+<h1>Who do you want to invite to </h1>
+<% if @invitation.errors.any? %>
+        <ul class="error_list">
+            <% @invitation.errors.each do |error| %>
+                <li><%= error.full_message %></li>
+            <% end %>
+        </ul>
+<% end%>
+
+<ul>
+    <% @users.each do |user| %>
+        <li>
+            <%= form_with model: @invitation do |form| %>
+                <%= form.hidden_field :event_invited_to_id, value: @event.id%>
+                <%= form.label :invitee_id, user.email %>
+                <%= form.hidden_field :invitee_id, value: user.id %>
+                <%= form.submit value: "Invite" %>
+            <% end %>
+        </li>
+    <% end %>
+</ul>
