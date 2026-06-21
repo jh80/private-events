@@ -17,6 +17,14 @@
         <% end %>
     </div>
     <div class="attended_events_display">
+        <h2>Here are all the events <%= to_whom(@user, [' are', ' is']) %> invited to</h2>
+        <% if @user.event_invited_tos.empty? %>
+            <p><%= to_whom(@user, [' are', ' is']) %> not invited to any event currently</p>
+        <% else %>
+            <% @user.event_invited_tos.each do |event| %>
+                <p> <%= event.name %> <%= @user.attended_events.include?(event) ? "ATTENDING" : ""  %> </p>
+            <% end %>
+        <% end %>
         <h2>Here are all the events <%= @user.name %> will attend </h2>
         <% if @user.attended_events.empty? %>
             <p><%= @user.name %> has no events that they have or will attend.</p>
