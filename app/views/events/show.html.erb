@@ -20,5 +20,16 @@
         <% end %>
     <% end %>
 </div>
+<div class="invitee_display">
+    <h2>Who is invited:</h2>
+    <% if @event.invitees.empty?%>
+        <p>No one is invited yet</p>
+    <% else %>
+        <% @event.invitees.each do | invitee | %>
+            <p> <%= invitee.email %> </p>
+        <% end %>
+    <% end %>
+</div>
+
 
 <p class="event_id">Event ID: <%= @event.id %></p>
