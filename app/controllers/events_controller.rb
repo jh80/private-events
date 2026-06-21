@@ -14,14 +14,17 @@ class EventsController < ApplicationController
 
   def new
     @event = Event.new
+    @users = User.all
   end
 
   def create
     @event = current_user.events.build(event_params)
 
     if @event.save
+      flash[:alert] = "The event has been saved. The invite list is #{@event.invitations.count}"
       redirect_to events_path
     else
+      @users = User.all
       render :new, status: :unprocessable_entity
     end
   end
@@ -41,6 +44,6 @@ class EventsController < ApplicationController
   end
 
   def event_params
-    params.expect(event: [ :date, :location, :name ])
+    params.expect(event: [ :date, :location, :name, invitee_ids: [] ])
   end
 end

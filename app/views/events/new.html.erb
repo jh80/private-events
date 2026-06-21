@@ -21,5 +21,11 @@
         <%= form.label :location %>
         <%= form.text_field :location %>
     </div>
+    <div class="invite_fields">
+        <%= form.collection_checkboxes :invitee_ids, @users, :id, :email do |i| %>
+            <%= i.check_box %>
+            <%= i.label %>
+        <% end %>
+    </div>
     <div><%= form.submit %></div>
 <% end %>
