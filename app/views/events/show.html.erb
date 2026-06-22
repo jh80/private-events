@@ -9,7 +9,9 @@
 <% if current_user.id == @event.creator_id %>
     <%= link_to "Manage Invitaions", new_invitation_path({event_invited_to_id: @event.id}) %>
 <% end %>
-<%= button_to "Delete", @event, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+<% if current_user == @event.creator %>
+    <%= button_to "Delete", @event, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+<% end %>
 <div class="attendee_display">
     <h2>Who will be there:</h2>
     <% if @event.attendees.empty? %>

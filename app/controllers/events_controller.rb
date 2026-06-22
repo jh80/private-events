@@ -1,7 +1,7 @@
 class EventsController < ApplicationController
   before_action :authenticate_user!, only: [ :new, :create, :show ]
-  before_action only: [ ] do
-    authorize_creator(params[:id], "You are not authorized to view this event")
+  before_action only: [ :destroy ] do
+    authorize_creator(params[:id], "You are not authorized to delete this event")
   end
   before_action :set_event, only: [ :show, :destroy ]
   before_action only: [ :show ] do
