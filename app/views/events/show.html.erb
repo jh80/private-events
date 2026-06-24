@@ -6,10 +6,8 @@
 <p>Creator: <%= @event.creator.name %> </p>
 
 <%= link_to "Attend Event", new_event_attending_path({attended_event_id: @event.id}) %>
-<% if current_user.id == @event.creator_id %>
-    <%= link_to "Update Event Details", edit_event_path(@event.id) %>
-<% end %>
 <% if current_user == @event.creator %>
+    <%= link_to "Update Event Details", edit_event_path(@event.id) %>
     <%= button_to "Delete", @event, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
 <% end %>
 <div class="attendee_display">
