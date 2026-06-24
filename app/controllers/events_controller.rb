@@ -3,7 +3,7 @@ class EventsController < ApplicationController
   before_action only: [ :destroy ] do
     authorize_creator(params[:id], "You are not authorized to delete this event")
   end
-  before_action :set_event, only: [ :show, :destroy ]
+  before_action :set_event, only: [ :show, :edit, :update, :destroy ]
   before_action only: [ :show ] do
     authorize_invitee_or_creator(params[:id])
   end
@@ -38,6 +38,18 @@ class EventsController < ApplicationController
   def destroy
     @event.destroy
     redirect_to events_path
+  end
+
+  def edit
+    @users = User.all
+  end
+
+  def update
+    if @event.update(event_params)
+      redirect_to @event
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   private
