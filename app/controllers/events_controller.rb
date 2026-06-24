@@ -1,5 +1,5 @@
 class EventsController < ApplicationController
-  before_action :authenticate_user!, only: [ :new, :create, :show ]
+  before_action :authenticate_user!, only: [ :new, :create, :show, :edit, :update, :destroy ]
   before_action only: [ :edit, :update, :destroy ] do
     authorize_creator(params[:id], "You are not authorized for this action")
   end
