@@ -3,3 +3,4 @@
     <%= form.hidden_field :attended_event_id, value: @event_attending.attended_event.id %>
     <%= form.submit value: "Attend Event" %>
 <% end %>
+<%= link_to "Cancel", @event_attending.attended_event %>
