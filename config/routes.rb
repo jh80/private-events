@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users
   root to: "events#index"
-  resources :event_attendings, except: [ :show, :edit, :update, :destroy ]
+  resources :event_attendings, except: [ :show, :edit, :update ]
   resources :events
   resources :invitations, except: [ :index, :show, :edit, :update, :destroy ]
   get "/users/:id", to: "users#show", as: "user_show"

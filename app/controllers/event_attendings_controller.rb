@@ -23,14 +23,18 @@ class EventAttendingsController < ApplicationController
     end
   end
 
+  def destroy
+    @event_attending = EventAttending.find(params[:id])
+    event_id = @event_attending.attended_event.id
+    event_name = @event_attending.attended_event.name
+    @event_attending.destroy
+    flash[:notice] = "You are not attending #{event_name}"
+    redirect_to event_path(event_id)
+  end
+
   private
 
   def event_attending_params
     params.expect(event_attending: [ :attended_event_id ])
-  end
-
-  def flash_error_messages(event_attending)
-    messages = ""
-    event_attending.errors.full_messages.each
   end
 end
