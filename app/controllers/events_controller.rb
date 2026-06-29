@@ -48,6 +48,7 @@ class EventsController < ApplicationController
     if @event.update(event_params)
       redirect_to @event
     else
+      @users = User.all
       render :edit, status: :unprocessable_entity
     end
   end
