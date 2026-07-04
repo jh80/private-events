@@ -36,5 +36,10 @@
     <% end %>
 </div>
 
-
 <p class="event_id">Event ID: <%= @event.id %></p>
+
+<%= form_with model: @event, url: event_setting_path, method: :put do |form| %>
+    <%= form.label :public, "Public Event" %>
+    <%= form.check_box :public%>
+    <%= form.submit %>
+<% end %>
