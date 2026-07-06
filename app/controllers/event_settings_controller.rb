@@ -13,6 +13,6 @@ class EventSettingsController < ApplicationController
   private
 
   def event_setting_params
-    params.expect(event: [ :public ])
+    params.expect(event: [ :public_status ])
   end
 end
