@@ -1,4 +1,7 @@
 class EventSettingsController < ApplicationController
+  before_action only: [ :update ] do
+    authorize_creator(params[:id], "You are not authorized for this action")
+  end
   def update
     @event = Event.find(params[:id])
     if @event.update(event_setting_params)
