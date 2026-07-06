@@ -37,6 +37,7 @@
 </div>
 
 <p class="event_id">Event ID: <%= @event.id %></p>
+<p class="event_public_status">This event is <%= @event.public_status ? "public" : "private" %>
 
 <% if current_user == @event.creator %>
     <%= form_with model: @event, url: event_setting_path, method: :put do |form| %>
