@@ -3,9 +3,10 @@ class EventsController < ApplicationController
   before_action only: [ :edit, :update, :destroy ] do
     authorize_creator(params[:id], "You are not authorized for this action")
   end
+
   before_action :set_event, only: [ :show, :edit, :update, :destroy ]
   before_action only: [ :show ] do
-    authorize_invitee_or_creator(params[:id])
+    authorize_invitee_or_creator(params[:id]) unless @event.public_status
   end
 
   def index
