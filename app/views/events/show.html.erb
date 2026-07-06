@@ -38,8 +38,10 @@
 
 <p class="event_id">Event ID: <%= @event.id %></p>
 
-<%= form_with model: @event, url: event_setting_path, method: :put do |form| %>
-    <%= form.label :public_status, "Public Event" %>
-    <%= form.check_box :public_status%>
-    <%= form.submit %>
+<% if current_user == @event.creator %>
+    <%= form_with model: @event, url: event_setting_path, method: :put do |form| %>
+        <%= form.label :public_status, "Public Event" %>
+        <%= form.check_box :public_status%>
+        <%= form.submit %>
+    <% end %>
 <% end %>
