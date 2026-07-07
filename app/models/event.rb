@@ -1,7 +1,19 @@
 class Event < ApplicationRecord
-  belongs_to :host, class_name: "User"
-  has_and_belongs_to_many :attendees,
-    class_name: "User",
-    join_table: "attendees_events",
-    association_foreign_key: "attendee_id"
+  validates :date, presence: true
+  validates :name, presence: true
+
+  belongs_to :creator, class_name: "User"
+
+  has_many :invitations, foreign_key: :event_invited_to_id, inverse_of: :event_invited_to, 
+    dependent: :destroy
+  has_many :invitees, through: :invitations
+  accepts_nested_attributes_for :invitations
+
+  has_many :event_attendings, foreign_key: :attended_event_id,
+    dependent: :destroy
+  has_many :attendees, through: :event_attendings
+
+  scope :past, -> { where("date < ?", Date.current) }
+  scope :future, -> { where("date >= ?", Date.current) }
+  scope :no_date, -> { where(date: nil) }
 end

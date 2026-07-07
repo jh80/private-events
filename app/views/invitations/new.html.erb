@@ -1,0 +1,9 @@
+<%= render "shared/nav" %>
+<h1>Who do you want to invite to </h1>
+<% if @invitation.errors.any? %>
+        <ul class="error_list">
+            <% @invitation.errors.each do |error| %>
+                <li><%= error.full_message %></li>
+            <% end %>
+        </ul>
+<% end%>

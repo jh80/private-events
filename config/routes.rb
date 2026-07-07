@@ -1,4 +1,11 @@
 Rails.application.routes.draw do
+  devise_for :users
+  root to: "events#index"
+  resources :event_attendings, except: [ :show, :edit, :update ]
+  resources :events
+  resources :invitations, except: [ :index, :show, :edit, :update, :destroy ]
+  get "/users/:id", to: "users#show", as: "user_show"
+  resources :event_settings, only: [ :update ]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

@@ -1,0 +1,29 @@
+<% if event.errors.any? %>
+        <ul class="error_list">
+            <% @event.errors.each do |error| %>
+                <li><%= error.full_message %></li>
+            <% end %>
+        </ul>
+<% end%>
+<%= form_with model: event do |form| %>
+    <div class="form_input">
+        <%= form.label :name,
+                       value: "Event Name" %>
+        <%= form.text_field :name %>
+    </div>
+    <div class="form_input">
+        <%= form.label :date %>
+        <%= form.date_field :date %>
+    </div>
+    <div class="form_input">
+        <%= form.label :location %>
+        <%= form.text_field :location %>
+    </div>
+    <div class="invite_fields">
+        <%= form.collection_checkboxes :invitee_ids, users, :id, :email do |i| %>
+            <%= i.check_box %>
+            <%= i.label %>
+        <% end %>
+    </div>
+    <div><%= form.submit %></div>
+<% end %>

@@ -1,0 +1,6 @@
+<h1>Are you attending <%= @event_attending.attended_event.name %>?</h1>
+<%= form_with model: @event_attending do | form | %>
+    <%= form.hidden_field :attended_event_id, value: @event_attending.attended_event.id %>
+    <%= form.submit value: "Attend Event" %>
+<% end %>
+<%= link_to "Cancel", @event_attending.attended_event %>

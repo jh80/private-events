@@ -1,0 +1,38 @@
+<%= render "shared/nav" %>
+<% if user_signed_in? %>
+    <p>Hello, <%= current_user.email %>!</p>
+    <%= link_to "Make Event", new_event_path%>
+<% end %>
+<h1>All Events</h1>
+<% if @events.empty? %>
+    <p>No events at this time, check back later.</p>
+<% else %>
+    <h2>Future Events</h2>
+    <% if @events_future.empty? %>
+        <p>no future events</p>
+    <% else %>
+        <% @events_future.each do |event|%>
+            <div class="event_display">
+                <h3> <%= link_to event.name, event_path(event.id) %> </h3>
+            </div>
+        <% end %>
+    <% end %>
+    <h2>Past Events</h2>
+    <% if @events_past.empty?%>
+        <p>no past events</p>
+    <% else %>
+        <% @events_past.each do |event|%>
+            <div class="event_display">
+                <h3> <%= link_to event.name, event_path(event.id) %> </h3>
+            </div>
+        <% end %>
+    <% end %>
+    <% unless @events_no_date.empty? %>
+        <h2> Date TBD </h2> 
+        <% @events_no_date.each do |event| %>
+            <div class="event_display">
+                <h3> <%= link_to event.name, event_path(event.id) %> </h3>
+            </div>
+        <% end %>
+    <% end %>
+<% end %>

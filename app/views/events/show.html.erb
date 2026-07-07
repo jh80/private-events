@@ -1,0 +1,48 @@
+<%= render "shared/nav" %>
+<h1><%= @event.name %></h1>
+<p>Date: <%= @event.date ? @event.date.strftime("%m/%d/%Y") : "TBD" %>
+</p>
+<p>Location: <%= @event.location %></p>
+<p>Creator: <%= @event.creator.name %> </p>
+
+<% if @event.attendees.include?(current_user) %>
+    <%= button_to "Unattend Event", @event.event_attendings.find_by(attendee_id: current_user.id), method: :delete, data: { turbo_confirm: "Are you sure you want to unattend this event?" } %>
+<% else %>
+    <%= link_to "Attend Event", new_event_attending_path({attended_event_id: @event.id}) %>
+<% end %>
+
+<% if current_user == @event.creator %>
+    <%= link_to "Update Event Details", edit_event_path(@event.id) %>
+    <%= button_to "Delete", @event, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+<% end %>
+<div class="attendee_display">
+    <h2>Who will be there:</h2>
+    <% if @event.attendees.empty? %>
+        <p>No one is attending yet.</p>
+    <% else %>
+        <% @event.attendees.each do | attendee | %>
+            <p><%= attendee.email%></p>
+        <% end %>
+    <% end %>
+</div>
+<div class="invitee_display">
+    <h2>Who is invited:</h2>
+    <% if @event.invitees.empty?%>
+        <p>No one is invited yet</p>
+    <% else %>
+        <% @event.invitees.each do | invitee | %>
+            <p> <%= invitee.email %> </p>
+        <% end %>
+    <% end %>
+</div>
+
+<p class="event_id">Event ID: <%= @event.id %></p>
+<p class="event_public_status">This event is <%= @event.public_status ? "public" : "private" %>
+
+<% if current_user == @event.creator %>
+    <%= form_with model: @event, url: event_setting_path, method: :put do |form| %>
+        <%= form.label :public_status, "Public Event" %>
+        <%= form.check_box :public_status%>
+        <%= form.submit %>
+    <% end %>
+<% end %>
